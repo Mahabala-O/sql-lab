@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>SQL Lab · Cell Grid</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{--c:24px;--paper:#FFFFFF;--ink:#111111;--soft:#5F6568;--grid:#CFE3EA;--orange:#FF4F00;--o-bg:#FFE3D6}
+*{box-sizing:border-box;margin:0}
+body{width:1440px;height:900px;overflow:hidden;background:var(--paper);color:var(--ink);font:400 14px/24px Archivo,sans-serif;
+ background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:var(--c) var(--c)}
+.g{position:absolute}
+header{left:48px;top:24px;right:48px;height:48px;display:flex;align-items:center;gap:48px}
+.logo{font:900 24px/48px Archivo;letter-spacing:-.02em;background:var(--ink);color:#fff;padding:0 12px}
+nav{display:flex;gap:24px;font:700 14px/24px Archivo;text-transform:lowercase}
+nav span{padding:0 6px}nav .on{background:var(--ink);color:#fff}
+.plane{left:48px;top:96px;width:672px;height:192px;background:var(--orange);color:#fff;padding:24px}
+.plane small{font:700 13px/24px Archivo;text-transform:lowercase;letter-spacing:.02em}
+.plane h1{font:900 46px/48px Archivo;letter-spacing:-.02em;margin-top:24px;max-width:600px}
+.prompt{left:48px;top:312px;width:672px;background:var(--paper);padding:24px;border:1px solid var(--ink)}
+.prompt p{max-width:60ch}
+.reqgrid{display:grid;grid-template-columns:repeat(6,1fr);margin-top:24px;border-top:1px solid var(--ink);border-left:1px solid var(--ink)}
+.reqgrid div{height:72px;border-right:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:0 8px;font:500 12px/18px Archivo}
+.reqgrid b{display:block;font:900 22px/36px Archivo}
+.reqgrid .f{background:var(--orange);color:#fff}
+.tests{left:744px;top:96px;right:48px;height:48px;display:flex;border:1px solid var(--ink);background:var(--paper)}
+.tests div{flex:1;border-right:1px solid var(--ink);padding:12px;font:700 13px/24px Archivo;text-transform:lowercase;white-space:nowrap;overflow:hidden}
+.tests .f{background:var(--orange);color:#fff}.tests .h{color:var(--soft);font-weight:500}
+.ed{left:744px;top:168px;right:48px;height:216px;background:var(--ink);color:#F2F2F2;padding:24px;font:400 13px/24px 'JetBrains Mono';white-space:pre;overflow:hidden}
+.ed .k{color:#FF9A6B}.ed .hl{background:var(--orange);color:#fff}
+.acts{left:744px;top:408px;display:flex;gap:0}
+.btn{height:48px;padding:12px 24px;border:1px solid var(--ink);font:700 14px/24px Archivo;text-transform:lowercase;background:var(--paper);margin-right:-1px}
+.btn.p{background:var(--ink);color:#fff}
+.verdict{left:1032px;top:408px;right:48px;height:48px;padding:12px 24px;border:1px solid var(--ink);background:var(--o-bg);font:700 14px/24px Archivo}
+.res{left:744px;top:480px;right:48px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.cap{font:700 13px/24px Archivo;text-transform:lowercase;background:var(--paper);display:inline-block;padding:0 6px}
+table{border-collapse:collapse;width:100%;background:var(--paper);font:400 13px/24px 'JetBrains Mono'}
+th,td{border:1px solid var(--ink);height:48px;padding:12px;text-align:left}
+th{font:700 12.5px/24px Archivo;text-transform:lowercase}
+td.n{text-align:right}td.x{background:var(--orange);color:#fff}
+.legend{left:744px;top:744px;right:48px;font:500 13px/24px Archivo;color:var(--soft);background:var(--paper);padding:0 6px}
+</style></head><body>
+<header class="g"><div class="logo">SQL LAB</div>
+<nav><span>diagnostic</span><span class="on">practice</span><span>playground</span></nav></header>
+<div class="g plane"><small>aggregate, then rank · 3 / 8 · easy</small><h1>Best-selling product in each category</h1></div>
+<div class="g prompt"><p>For each category, return the <b>category</b>, its best-selling <b>product</b> and the <b>units</b> it sold. If two products tie, take the name that comes first alphabetically. Products with no sales are ignored. Order by <b>category</b>.</p>
+ <div class="reqgrid"><div><b>1</b>columns</div><div><b>2</b>most units</div><div><b>3</b>name breaks ties</div><div class="f"><b>4</b>total per product</div><div><b>5</b>no-sale products out</div><div><b>6</b>order by category</div></div></div>
+<div class="g tests"><div>sample ✓</div><div class="f" style="flex:1.7">two products named tee</div><div class="h">hidden</div><div class="h">4,000 lines</div><div>custom</div></div>
+<div class="g ed"><span class="k">WITH</span> totals <span class="k">AS</span> (
+  <span class="k">SELECT</span> p.category, p.name <span class="k">AS</span> product, <span class="k">SUM</span>(oi.qty) <span class="k">AS</span> units
+  <span class="k">FROM</span> products p <span class="k">JOIN</span> order_items oi <span class="k">ON</span> oi.product_id = p.product_id
+  <span class="hl"><span class="k">GROUP BY</span> p.name</span>
+)
+<span class="k">SELECT</span> category, product, units <span class="k">FROM</span> ranked
+<span class="k">WHERE</span> rn = 1 <span class="k">ORDER BY</span> category;</div>
+<div class="g acts"><span class="btn">run</span><span class="btn p">submit</span><span class="btn">hint · 3</span></div>
+<div class="g verdict">2 of 4 tests pass · 4 cells differ</div>
+<div class="g res"><div><div class="cap">your output</div><table><tr><th>category</th><th>product</th><th>units</th></tr><tr><td>Apparel</td><td class="x">Tee</td><td class="n x">11</td></tr><tr><td>Home</td><td class="x">Mug</td><td class="n x">4</td></tr></table></div>
+<div><div class="cap">expected</div><table><tr><th>category</th><th>product</th><th>units</th></tr><tr><td>Apparel</td><td>Cap</td><td class="n">5</td></tr><tr><td>Home</td><td>Tee</td><td class="n">6</td></tr></table></div></div>
+<div class="g legend">Every block, table row and control is a whole number of 24px cells. Differences light the exact cells, not whole rows.</div>
+</body></html>

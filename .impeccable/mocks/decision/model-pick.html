@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>SQL Lab · Wayfinding</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Overpass:wght@600;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{--wall:#F6F6F2;--panel:#FFFFFF;--slate:#22303A;--soft:#5A6873;--line:#DADDD6;--teal:#00857C;--teal-d:#00675F;--orange:#E36414;--violet:#5B4FCF;--yellow:#F2C230;--red:#B3261E;--red-bg:#FBE4E1}
+*{box-sizing:border-box;margin:0}
+body{width:1440px;height:900px;overflow:hidden;background:var(--wall);color:var(--slate);font:400 15px/1.5 'Atkinson Hyperlegible',sans-serif}
+.top{height:56px;display:flex;align-items:center;padding:0 28px;gap:30px;background:var(--slate);color:#fff}
+.logo{font:800 19px/1 Overpass;letter-spacing:.01em}
+.wings{display:flex;gap:6px}
+.wing{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:6px;font:700 14px/1 'Atkinson Hyperlegible';color:#D7DEE3}
+.wing i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.wing.on{background:#33434F;color:#fff}
+.band{height:118px;background:var(--teal);color:#fff;display:flex;align-items:stretch}
+.room{width:150px;background:var(--teal-d);display:flex;flex-direction:column;justify-content:center;align-items:center}
+.room b{font:800 46px/1 Overpass}.room span{font:700 12px/1 'Atkinson Hyperlegible';letter-spacing:.08em;text-transform:uppercase;opacity:.85;margin-top:6px}
+.sign{padding:20px 30px;flex:1}
+.sign small{font:700 13px/1 'Atkinson Hyperlegible';letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+.sign h1{font:800 32px/1.1 Overpass;margin-top:8px}
+.next{display:flex;align-items:center;gap:14px;padding:0 30px;border-left:1px solid rgba(255,255,255,.25);font:700 15px/1.3 'Atkinson Hyperlegible'}
+.arrow{width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.corr{display:flex;align-items:center;gap:0;padding:0 28px;height:58px;background:var(--panel);border-bottom:1px solid var(--line)}
+.corr .lbl{font:700 13px/1 'Atkinson Hyperlegible';color:var(--soft);margin-right:16px;text-transform:uppercase;letter-spacing:.06em}
+.door{display:flex;align-items:center;gap:10px;padding:0 18px;height:58px;border-right:1px solid var(--line);font:700 14px/1.2 'Atkinson Hyperlegible'}
+.door .no{width:30px;height:30px;border-radius:6px;display:grid;place-items:center;font:800 13px/1 Overpass;border:2px solid var(--slate)}
+.door.pass .no{background:var(--teal);border-color:var(--teal);color:#fff}
+.door.fail{background:var(--yellow)}.door.fail .no{background:var(--slate);color:var(--yellow);border-color:var(--slate)}
+.door.lock{color:var(--soft)}.door.lock .no{border-style:dashed;border-color:#9AA5AD;color:#9AA5AD}
+.main{display:grid;grid-template-columns:560px 1fr;gap:20px;padding:20px 28px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px 22px}
+.prompt p{max-width:62ch;margin-bottom:10px}
+.tbls{display:flex;gap:14px;margin-top:12px}
+.cap{font:700 13px/1 'Atkinson Hyperlegible';text-transform:uppercase;letter-spacing:.06em;color:var(--soft);margin-bottom:8px}
+table{border-collapse:collapse;font:400 13px/1 'JetBrains Mono'}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left}th{font:700 12.5px/1 'Atkinson Hyperlegible';color:var(--soft);background:#F1F2EE}
+td.n{text-align:right}tr.x td{background:var(--red-bg)}
+.cnt{font:400 12.5px/1.4 'Atkinson Hyperlegible';color:var(--soft);margin-top:6px}
+.ed{background:#1F2B33;border-radius:10px;padding:16px 18px;font:400 13.5px/1.7 'JetBrains Mono';color:#E4EBEF;white-space:pre}
+.ed .k{color:#6FD3C9}.ed .hl{background:rgba(242,194,48,.25);outline:1px solid var(--yellow)}
+.acts{display:flex;gap:10px;margin:14px 0}
+.btn{font:700 15px/1 'Atkinson Hyperlegible';padding:12px 18px;border-radius:8px;border:2px solid var(--slate);background:#fff}
+.btn.p{background:var(--slate);color:#fff}
+.msg{background:var(--yellow);border-radius:10px;padding:12px 16px;font:700 15px/1.4 'Atkinson Hyperlegible'}
+.pair{display:flex;gap:16px;margin-top:12px}
+</style></head><body>
+<div class="top"><div class="logo">SQL Lab</div>
+ <div class="wings"><span class="wing"><i style="background:var(--violet)"></i>A · Diagnostic</span><span class="wing on"><i style="background:var(--teal)"></i>B · Ranking</span><span class="wing"><i style="background:var(--orange)"></i>C · Growth and retention</span><span class="wing"><i style="background:#9AA5AD"></i>Playground</span></div></div>
+<div class="band"><div class="room"><b>B3</b><span>Room</span></div>
+ <div class="sign"><small>Wing B · Aggregate, then rank · Easy</small><h1>Best-selling product in each category</h1></div>
+ <div class="next"><div class="arrow"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00857C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div><div>Next: B4<br><span style="font-weight:400">Top two spenders</span></div></div></div>
+<div class="corr"><span class="lbl">Tests</span>
+ <div class="door pass"><span class="no">1</span>Sample data</div>
+ <div class="door fail"><span class="no">2</span>Two products named Tee</div>
+ <div class="door lock"><span class="no">3</span>Hidden</div>
+ <div class="door lock"><span class="no">4</span>4,000 order lines · hidden</div>
+ <div class="door"><span class="no">+</span>Your own rows</div></div>
+<div class="main">
+ <div class="card prompt">
+  <p>For each category, return the <b>category</b>, its best-selling <b>product</b> and the <b>units</b> it sold. If two products tie, take the name that comes first alphabetically. Products with no sales are ignored.</p>
+  <p>Order by <b>category</b>.</p>
+  <div class="tbls">
+   <div><div class="cap">products</div><table><tr><th>product_id</th><th>name</th><th>category</th></tr><tr><td class="n">1</td><td>Tee</td><td>Apparel</td></tr><tr><td class="n">2</td><td>Cap</td><td>Apparel</td></tr><tr><td class="n">3</td><td>Mug</td><td>Home</td></tr><tr><td class="n">6</td><td>Tee</td><td>Home</td></tr></table><div class="cnt">First 4 of 6 rows</div></div>
+   <div><div class="cap">order_items</div><table><tr><th>item_id</th><th>product_id</th><th>qty</th></tr><tr><td class="n">1</td><td class="n">1</td><td class="n">3</td></tr><tr><td class="n">3</td><td class="n">2</td><td class="n">5</td></tr><tr><td class="n">8</td><td class="n">6</td><td class="n">6</td></tr></table><div class="cnt">First 3 of 8 rows</div></div>
+  </div>
+ </div>
+ <div>
+  <div class="ed"><span class="k">WITH</span> totals <span class="k">AS</span> (
+  <span class="k">SELECT</span> p.category, p.name <span class="k">AS</span> product, <span class="k">SUM</span>(oi.qty) <span class="k">AS</span> units
+  <span class="k">FROM</span> products p <span class="k">JOIN</span> order_items oi <span class="k">ON</span> oi.product_id = p.product_id
+  <span class="hl"><span class="k">GROUP BY</span> p.name</span>
+)
+<span class="k">SELECT</span> category, product, units <span class="k">FROM</span> ranked <span class="k">WHERE</span> rn = 1 <span class="k">ORDER BY</span> category;</div>
+  <div class="acts"><span class="btn">Run</span><span class="btn p">Submit</span><span class="btn">Hint (3 left)</span></div>
+  <div class="msg">Test 2 doesn't match yet: 2 rows differ. Two different products are both named Tee.</div>
+  <div class="pair">
+   <div><div class="cap">Your output</div><table><tr><th>category</th><th>product</th><th>units</th></tr><tr class="x"><td>Apparel</td><td>Tee</td><td class="n">11</td></tr><tr class="x"><td>Home</td><td>Mug</td><td class="n">4</td></tr></table></div>
+   <div><div class="cap">Expected</div><table><tr><th>category</th><th>product</th><th>units</th></tr><tr><td>Apparel</td><td>Cap</td><td class="n">5</td></tr><tr><td>Home</td><td>Tee</td><td class="n">6</td></tr></table></div>
+  </div>
+ </div>
+</div>
+</body></html>
