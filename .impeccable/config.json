@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "public/index.html"
+        ],
+        "createdAt": "2026-12-04T09:06:49.649Z",
+        "reason": "agent decision: L62 is a bordered list whose rows sit flush by design while their text is inset 24px; L104-105 are data tables with one 24px row per grid cell and 12px side padding, matching the tool pages"
+      }
+    ]
+  }
+}
