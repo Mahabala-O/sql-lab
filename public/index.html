@@ -7,55 +7,107 @@
 <title>SQL Lab</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap">
 <link rel="stylesheet" href="sql/core.css">
 <style>
-.sub { margin: 4px 0 0; color: var(--muted); max-width: 70ch; }
-.home { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-top: 8px; }
-.home .card { display: flex; flex-direction: column; gap: 8px; }
-.home .card p { margin: 0; color: var(--muted); max-width: 60ch; }
-.home .card .actions { margin-top: auto; padding-top: 8px; }
-ul.points { margin: 0; padding-left: 18px; color: var(--muted); font-size: 13.5px; }
-ul.points li { margin: 3px 0; }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr); }
+.hero .plane { min-height: clamp(216px, 40vw, 336px); padding: 24px 24px 48px; justify-content: flex-end; }
+.hero h1 { font-size: clamp(44px, 7.4vw, 96px); line-height: .98; letter-spacing: -.04em; max-width: 13ch; }
+.hero .sub { background: var(--surface); border: 1px solid var(--rule); border-top: 0; padding: 24px; margin: 0; font-size: 17px; line-height: 24px; }
+.hero .sub span { display: block; max-width: 64ch; }
+@media (min-width: 960px) {
+  .hero { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+  .hero .sub { border-top: 1px solid var(--rule); border-left: 0; display: flex; align-items: flex-end; }
+}
+
+.tools { margin-top: 48px; border: 1px solid var(--rule); background: var(--surface); }
+.tool { display: grid; grid-template-columns: 72px minmax(0, 1fr); border-bottom: 1px solid var(--rule); }
+.tool:last-child { border-bottom: 0; }
+.tool .n { font: 900 40px/1 var(--font-body); border-right: 1px solid var(--rule); display: grid; place-items: start center; padding-top: 24px; }
+.tool .body { padding: 24px; display: grid; gap: 12px; }
+.tool h2 { font-size: 28px; line-height: 32px; margin: 0; }
+.tool p { margin: 0; max-width: 64ch; }
+.tool ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 14px; max-width: 64ch; }
+.tool .actions { margin-top: 0; }
+.tool:hover .n { background: var(--orange); color: var(--on-orange); }
+@media (min-width: 960px) {
+  .tool { grid-template-columns: 96px minmax(0, 1.1fr) minmax(0, 1fr) 264px; }
+  .tool .body { display: contents; }
+  .tool .body > * { padding: 24px; }
+  .tool .what { border-right: 1px solid var(--line); }
+  .tool .what h2 { margin-bottom: 12px; }
+  .tool ul { padding: 24px 24px 24px 42px; border-right: 1px solid var(--line); }
+  .tool .actions { align-items: flex-start; }
+}
+
+.checked { margin-top: 48px; display: grid; gap: 24px; }
+.checked .card h2 { font-size: 28px; line-height: 32px; }
+@media (min-width: 960px) { .checked { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); margin-top: 12px; border-top: 1px solid var(--rule); border-left: 1px solid var(--rule); }
+.rules div { border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 12px; font-size: 14px; }
+.rules b { display: block; font: 900 15px/24px var(--font-body); }
+.demo .pair { margin-top: 12px; }
+.foot { margin-top: 48px; font-size: 13px; color: var(--muted); background: var(--paper); width: fit-content; padding-right: 8px; }
 </style>
 </head>
 <body>
 <div class="page">
-  <header>
-    <p class="eyebrow">SQL Lab</p>
-    <h1>Find your SQL gaps, then practice them</h1>
-    <p class="sub">Everything runs in your browser on a real SQL engine. Nothing is sent anywhere, and your progress is saved on this device.</p>
-  </header>
-  <div class="home">
-    <div class="card">
-      <h2>1. Diagnostic</h2>
-      <p>14 query tasks, from warm-ups to window functions, and 11 quick concept checks. About 2–4 hours, and you can stop and come back.</p>
-      <ul class="points">
-        <li>Hidden tests probe edge cases: NULLs, ties, duplicates, date boundaries.</li>
-        <li>Ends in a skill report you can copy or download.</li>
-      </ul>
-      <div class="actions"><a class="btn primary" href="sql-lab.html">Take the diagnostic</a></div>
+  <div class="top"><a class="mark" href="./">SQL LAB</a><nav aria-label="SQL Lab tools"><a href="sql-lab.html">diagnostic</a><a href="sql-practice.html">practice</a><a href="sql-playground.html">playground</a></nav></div>
+
+  <section class="hero">
+    <div class="plane"><h1>Find your SQL gaps, then practice them</h1></div>
+    <p class="sub"><span>Everything runs in your browser on a real SQL engine. Nothing is sent anywhere, and your progress is saved on this device.</span></p>
+  </section>
+
+  <section class="tools" aria-label="The three tools">
+    <div class="tool">
+      <div class="n">1</div>
+      <div class="body">
+        <div class="what"><h2>Diagnostic</h2><p>14 query tasks, from warm-ups to window functions, and 11 quick concept checks. About 2–4 hours, and you can stop and come back.</p></div>
+        <ul><li>Hidden tests probe edge cases: NULLs, ties, duplicates, date boundaries.</li><li>Ends in a skill report you can copy or download.</li></ul>
+        <div class="actions"><a class="btn primary" href="sql-lab.html">Take the diagnostic</a></div>
+      </div>
     </div>
-    <div class="card">
-      <h2>2. Practice</h2>
-      <p>Problems by topic, from Easy to Hard. Each topic starts with a lesson that runs a worked example step by step.</p>
-      <ul class="points">
-        <li>A failed hidden test opens as a tab you can run against.</li>
-        <li>Solved problems stay, so you can solve them again and beat your time.</li>
-      </ul>
-      <div class="actions"><a class="btn primary" href="sql-practice.html">Start practicing</a></div>
+    <div class="tool">
+      <div class="n">2</div>
+      <div class="body">
+        <div class="what"><h2>Practice</h2><p>Problems by topic, from Easy to Hard. Each topic starts with a lesson that runs a worked example step by step.</p></div>
+        <ul><li>A failed hidden test opens as a tab you can run against.</li><li>Solved problems stay, so you can solve them again and beat your time.</li></ul>
+        <div class="actions"><a class="btn primary" href="sql-practice.html">Start practicing</a></div>
+      </div>
     </div>
-    <div class="card">
-      <h2>3. Playground</h2>
-      <p>Run any query on a ready-made dataset, or paste your own setup script. Nothing is graded.</p>
-      <ul class="points">
-        <li>Starts with 74 Hollywood films from 2007–2011, NULLs and messy studio names included.</li>
-        <li>MySQL scripts paste in as they are.</li>
-      </ul>
-      <div class="actions"><a class="btn primary" href="sql-playground.html">Open the playground</a></div>
+    <div class="tool">
+      <div class="n">3</div>
+      <div class="body">
+        <div class="what"><h2>Playground</h2><p>Run any query on a ready-made dataset, or paste your own setup script. Nothing is graded.</p></div>
+        <ul><li>Starts with 74 Hollywood films from 2007–2011, NULLs and messy studio names included.</li><li>MySQL scripts paste in as they are.</li></ul>
+        <div class="actions"><a class="btn primary" href="sql-playground.html">Open the playground</a></div>
+      </div>
     </div>
-  </div>
-  <p class="note" style="margin-top:24px">Answers are checked the way LeetCode and interviewers check: column names must match the prompt, a requested order needs an <code>ORDER BY</code>, and rounding counts. The SQL is MySQL style, running on SQLite.</p>
+  </section>
+
+  <section class="checked">
+    <div class="card">
+      <h2>Checked the way interviewers check</h2>
+      <p class="note">The SQL is MySQL style, running on SQLite. Every requirement in a prompt has a test behind it: an automated check covers 182 requirements across 29 problems.</p>
+      <div class="rules">
+        <div><b>Column names</b>They must match the prompt, in order.</div>
+        <div><b>ORDER BY</b>A requested order needs one, even if rows look sorted.</div>
+        <div><b>Rounding</b>“1 decimal” means <code>ROUND(…, 1)</code>.</div>
+        <div><b>Hidden tests</b>Each one targets one mistake, on data up to thousands of rows.</div>
+      </div>
+    </div>
+    <div class="card demo" aria-label="Example of a wrong answer">
+      <h2>See exactly what’s wrong</h2>
+      <p class="note">Two different products are both named Tee. Grouping by name merges them, and the cells that differ light up.</p>
+      <div class="pair">
+        <div><div class="label">Your output</div><div class="scroll"><table class="grid"><thead><tr><th>category</th><th>product</th><th>units</th></tr></thead><tbody><tr class="bad"><td>Apparel</td><td class="x">Tee</td><td class="num x">11</td></tr><tr class="bad"><td>Home</td><td class="x">Mug</td><td class="num x">4</td></tr></tbody></table></div></div>
+        <div><div class="label">Expected</div><div class="scroll"><table class="grid"><thead><tr><th>category</th><th>product</th><th>units</th></tr></thead><tbody><tr><td>Apparel</td><td>Cap</td><td class="num">5</td></tr><tr><td>Home</td><td>Tee</td><td class="num">6</td></tr></tbody></table></div></div>
+      </div>
+    </div>
+  </section>
+
+  <p class="foot">Open source: <a href="https://github.com/Mahabala-O/sql-lab">github.com/Mahabala-O/sql-lab</a></p>
 </div>
 </body>
 </html>

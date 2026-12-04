@@ -1,0 +1,100 @@
+{
+  "title": "Choose SQL Lab's visual world",
+  "question": "The roll assigned Drawing Set. Keep it, take an alternate, or re-roll. Each card's sketch is the practice workspace on a failed hidden test.",
+  "options": [
+    {
+      "id": "assigned", "kind": "assigned", "label": "Drawing Set", "kicker": "THE ROLL",
+      "lineage": "ISO 128 / DIN engineering drawings and inspection reports",
+      "thesis": "Every problem is a controlled drawing: requirements are numbered callouts, and Submit is the inspection.",
+      "palette": ["#E9EDE7", "#1D2321", "#3E7C95", "#C8321E", "#2F7A4F"],
+      "materials": ["drafting film", "graphite linework", "inspection stamp"],
+      "viewport": "Practice workspace inside a zone-lettered drawing border: prompt with numbered requirement balloons left, editor and results right, a title block bottom right with problem number, revision and tolerance.",
+      "risk": "An engineering costume could read cold, or off-subject for SQL, if the drawing grammar spreads past type, color, density and the callouts.",
+      "raised": [
+        {"from": "challenger-timetable", "raise": "Data and labels share one type size; rank comes from weight and case, not size."},
+        {"from": "challenger-centre-rail", "raise": "States are drawn marks at one device pixel: hairline at rest, filled when pressed, struck through when spent."},
+        {"from": "challenger-saville", "raise": "Every problem, test and requirement carries a catalog number, and you can move through them in sequence."}
+      ],
+      "html": ".impeccable/mocks/decision/assigned.html"
+    },
+    {
+      "id": "model-pick", "kind": "pick", "label": "Wayfinding", "kicker": "IMPECCABLE’S PICK",
+      "lineage": "hospital wayfinding sign systems",
+      "thesis": "SQL Lab as a campus: each topic is a wing with its own color and room numbers, so you always know where you are.",
+      "palette": ["#F6F6F2", "#22303A", "#00857C", "#E36414", "#F2C230"],
+      "materials": ["enamel sign panels", "wing color bands", "Atkinson Hyperlegible"],
+      "viewport": "A wing-colored wayfinding band names the topic and room; tests run along the corridor as numbered doors; the editor and results sit below in plain light panels.",
+      "risk": "The closest of these to a familiar clean app, and signage can feel hospital-specific on non-health problems.",
+      "html": ".impeccable/mocks/decision/model-pick.html"
+    },
+    {
+      "id": "challenger-crouwel", "kind": "challenger", "catalogId": "crouwel-grid-specimen", "label": "Cell Grid", "verdict": "competitive",
+      "lineage": "Wim Crouwel gridded specimens",
+      "thesis": "The whole tool sits on one visible cell grid, the same grid the result tables use.",
+      "palette": ["#FFFFFF", "#111111", "#CFE3EA", "#FF4F00"],
+      "materials": ["construction grid", "cell-built display letters"],
+      "viewport": "A 24px cell armature under everything; the problem title is built from cells on one orange plane; mismatched result cells light orange.",
+      "case": "Fuses cleanly, since results already are grids; loses on audience identification, because it reads as a design-school reference rather than an analyst's.",
+      "risk": "The visible grid can drift into graph-paper decoration.",
+      "hero": "https://impeccable.style/worlds/cards/crouwel-grid-specimen-hero.webp",
+      "html": ".impeccable/mocks/decision/challenger-crouwel.html"
+    },
+    {
+      "id": "challenger-timetable", "kind": "challenger", "catalogId": "rw-timetable-slide-rack", "label": "Timetable Slide Rack", "verdict": "declined",
+      "lineage": "1970s pocket airline timetables",
+      "thesis": "One type size; rank by weight, case and reversal.", "palette": ["#D9A42B", "#22282E", "#F4EEDC", "#C2361F"],
+      "materials": ["tinted glass slides", "light table"], "viewport": "Raked slides along a lit bed.",
+      "case": "The 11-degree rake fights a working editor, and travel timetables aren't the analyst's world.",
+      "risk": "Raked panels slow scanning.", "kept": "One type size for data and labels, rank by weight and case.",
+      "hero": "https://impeccable.style/worlds/cards/rw-timetable-slide-rack-hero.webp"
+    },
+    {
+      "id": "challenger-centre-rail", "kind": "challenger", "catalogId": "rw-centre-rail-reference-setting", "label": "Centre-Rail Reference", "verdict": "declined",
+      "lineage": "wide-margin scholarly editions",
+      "thesis": "Two columns twinned around a rail of keys.", "palette": ["#EEE7D8", "#16130F", "#B5361C"],
+      "materials": ["ruled hairlines", "small caps"], "viewport": "Twin text columns around a vermilion key rail.",
+      "case": "A book page on a working screen: neither recruiters nor learners see themselves in it.",
+      "risk": "Reads literary, not analytical.", "kept": "States as drawn marks at one device pixel.",
+      "hero": "https://impeccable.style/worlds/cards/rw-centre-rail-reference-setting-hero.webp"
+    },
+    {
+      "id": "challenger-saville", "kind": "challenger", "catalogId": "brand-identity-canon-saville-catalog-sleeve", "label": "Catalog Sleeve", "verdict": "declined",
+      "lineage": "Factory Records catalog identity",
+      "thesis": "Everything a numbered catalog entry.", "palette": ["#0D0D0D", "#F2F2F2", "#E5332A", "#2B6CB0"],
+      "materials": ["matte black", "color-code strips"], "viewport": "Black field, one white pulse plot, a fac number.",
+      "case": "Hides content behind codes, the opposite of a learning tool, and music-world rather than analyst.",
+      "risk": "Mysterious where it must be clear.", "kept": "Every item gets a catalog number you can move through in sequence.",
+      "hero": "https://impeccable.style/worlds/cards/brand-identity-canon-saville-catalog-sleeve-hero.webp"
+    },
+    {
+      "id": "challenger-emigre", "kind": "challenger", "catalogId": "emigre-bitmap-specimen", "label": "Bitmap Specimen", "verdict": "declined",
+      "lineage": "Emigre bitmap type specimens",
+      "thesis": "Low resolution as the aesthetic.", "palette": ["#F5F3EE", "#111111", "#00A651"],
+      "materials": ["pixel letterforms", "halftone"], "viewport": "Poster-scale pixel headline over dense columns.",
+      "case": "Retro novelty with no tie to analysts or to the grading story.",
+      "risk": "Gimmick on a daily tool.", "kept": "Honest state toggles, shown as what they are.",
+      "hero": "https://impeccable.style/worlds/cards/emigre-bitmap-specimen-hero.webp"
+    },
+    {
+      "id": "challenger-variable", "kind": "challenger", "catalogId": "variable-font-specimen", "label": "Variable Font Specimen", "verdict": "declined",
+      "lineage": "interactive foundry specimens",
+      "thesis": "One slider morphs every glyph.", "palette": ["#FAFAF7", "#0B0B0B", "#3D5AFE"],
+      "materials": ["flat paper", "axis sliders"], "viewport": "A giant glyph and a breathing glyph grid.",
+      "case": "About type, not data; nothing in SQL practice maps to an axis slider.",
+      "risk": "Showpiece without a job.", "kept": "A live readout of exact values beside every control.",
+      "hero": "https://impeccable.style/worlds/cards/variable-font-specimen-hero.webp"
+    }
+  ],
+  "reroll": { "registers": ["safer", "bolder"] },
+  "canon": true,
+  "canonCard": {
+    "kind": "canon", "label": "The category standard",
+    "thesis": "What LeetCode and StrataScratch ship, executed impeccably: problem left, editor right.",
+    "palette": ["#FFFFFF", "#0F172A", "#2563EB"],
+    "materials": ["split panes", "dark code editor"],
+    "viewport": "Problem statement in the left pane, a dark editor and results in the right pane.",
+    "risk": "Indistinguishable from the platforms it trains for, by design.",
+    "html": ".impeccable/mocks/decision/canon.html"
+  },
+  "steer": true
+}
