@@ -20,7 +20,7 @@ A SQL diagnostic and practice set that runs entirely in the browser. The diagnos
 
 ## Positioning
 
-Answers are graded the way an interviewer would grade them (column names, a required ORDER BY, rounding), against hidden tests that target one mistake each and a generated dataset of hundreds to thousands of rows. An automated check proves every requirement in every prompt has a test behind it (342 across 45 problems) and that no answer depends on row order. It is a personal, open-source build by a business analyst, not a commercial course platform.
+Answers are graded the way an interviewer would grade them (column names, a required ORDER BY, rounding), against hidden tests that target one mistake each and a generated dataset of hundreds to thousands of rows. An automated check proves every requirement in every prompt has a test behind it (416 across 53 problems) and that no answer depends on row order. It is a personal, open-source build by a business analyst, not a commercial course platform.
 
 ## Operating Context
 
@@ -45,7 +45,7 @@ Answers are graded the way an interviewer would grade them (column names, a requ
 
 ## Evidence on Hand
 
-- Real numbers that may be stated: 14 diagnostic tasks, 11 concept checks, 4 practice topics with 31 problems, 342 requirements covered across 45 problems, about 240,000 generated test rows, a 74-film Hollywood dataset in the playground.
+- Real numbers that may be stated: 14 diagnostic tasks, 11 concept checks, 5 practice topics with 39 problems, 416 requirements covered across 53 problems, about 280,000 generated test rows, a 74-film Hollywood dataset in the playground.
 - Screenshots in `docs/images/`.
 - No testimonials, user counts, endorsements or company logos exist; do not invent any.
 
