@@ -1,13 +1,13 @@
 # HAVING fun
 
-A SQL diagnostic and practice set that runs entirely in the browser. Take the diagnostic to find where your SQL breaks down, then practice those gaps with problems that go from easy to hard and are checked the way LeetCode and interviewers check.
+The SQL practice site I built for my own interview prep, named after the clause that filters groups. A diagnostic finds where your SQL breaks down, then practice problems train those gaps one topic at a time, from easy to hard, graded as strictly as an interviewer would grade them. Everything runs in the browser.
 
-It's built to be copied. Fork it, take the diagnostic, and add practice topics for your own gaps. An AI assistant can write most of a new topic, and the included checks catch its mistakes.
+It's also built to be copied. Fork it, take the diagnostic, and add practice topics for your own gaps. An AI assistant can write most of a new topic, and the included checks catch its mistakes.
 
-[![Take the diagnostic](https://img.shields.io/badge/Take_the_diagnostic-2563EB?style=for-the-badge)](https://portfolio-mo.vercel.app/sql-lab)
-[![Practice](https://img.shields.io/badge/Practice-18181B?style=for-the-badge)](https://portfolio-mo.vercel.app/sql-practice)
-[![Read the write-up](https://img.shields.io/badge/Read_the_write--up-52525B?style=for-the-badge)](https://portfolio-mo.vercel.app/projects/sql-lab)
-[![Use this template](https://img.shields.io/badge/Use_this_template-15803D?style=for-the-badge)](https://github.com/Mahabala-O/sql-lab/generate)
+[![Take the diagnostic](https://img.shields.io/badge/Take_the_diagnostic-FF4F00?style=for-the-badge)](https://portfolio-mo.vercel.app/sql-lab)
+[![Practice](https://img.shields.io/badge/Practice-111111?style=for-the-badge)](https://portfolio-mo.vercel.app/sql-practice)
+[![Read the write-up](https://img.shields.io/badge/Read_the_write--up-111111?style=for-the-badge)](https://portfolio-mo.vercel.app/projects/sql-lab)
+[![Use this template](https://img.shields.io/badge/Use_this_template-111111?style=for-the-badge)](https://github.com/Mahabala-O/sql-lab/generate)
 
 [![Checks](https://github.com/Mahabala-O/sql-lab/actions/workflows/checks.yml/badge.svg)](https://github.com/Mahabala-O/sql-lab/actions/workflows/checks.yml)
 
