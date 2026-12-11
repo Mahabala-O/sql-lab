@@ -17,10 +17,11 @@ It's also built to be copied. Fork it, take the diagnostic, and add practice top
 
 **Diagnostic** (`sql-lab.html`): 14 query tasks, from an anti-join warm-up to gaps-and-islands, and 11 concept checks on window functions and NULLs. It ends in a skill report across 10 areas, which you can copy (with every final query included) or download as JSON.
 
-**Practice** (`sql-practice.html`): problems grouped by topic, Easy to Hard. Each topic starts with a lesson that runs a worked example and shows the output of every step. Solved problems stay in the list, with your solve count and best time, so you can come back and solve them again. Two topics so far, 15 problems:
+**Practice** (`sql-practice.html`): problems grouped by topic, Easy to Hard. Each topic starts with a lesson that runs a worked example and shows the output of every step. Solved problems stay in the list, with your solve count and best time, so you can come back and solve them again. Three topics so far, 23 problems:
 
 - **Aggregate, then rank** (8 problems): the pattern behind problems like *Seasonal Sales Analysis*: total, rank inside each group with tie-breaks, keep the top row.
 - **Growth, retention and funnels** (7 problems): business questions in the style of company interview questions, on realistic multi-table data for three fictional companies (healthcare operations, e-commerce and SaaS). No-show rates, monthly active customers, an activation funnel, revenue growth by region, new vs returning customers, cohort retention and overdue patients. Each problem is tagged with its type and scenario.
+- **NULLs and anti-joins** (8 problems): the NULL mistakes interviewers look for. Not-equal and `NOT IN` dropping NULLs, filters in `ON` vs `WHERE`, anti-joins with conditions, what `COUNT`, `SUM`, `AVG` and `MAX` skip, a NULL falling to a `CASE`'s `ELSE`, and the NULL that `LEAD` returns on a last row. Set at the same three companies, plus a hospital.
 
 **Playground** (`sql-playground.html`): run any query, nothing graded. Pick a ready-made dataset (it starts with 74 Hollywood films from 2007–2011, NULLs and inconsistent studio names included) or paste your own setup script; MySQL scripts with `CREATE DATABASE`, `USE` and `AUTO_INCREMENT` work as they are. Each dataset comes with questions to try. To add a dataset, add an entry to `public/sql/datasets.js`.
 
@@ -43,7 +44,7 @@ As strictly as an interviewer would:
 - If the prompt asks for an order, the final query needs an `ORDER BY`, even when the rows happen to come out sorted.
 - Numbers are compared to 6 decimals, so a missing `ROUND` fails.
 
-**Every requirement in every prompt has a test behind it, and that's checked automatically.** `checks/mutate.js` breaks each reference solution one requirement at a time: it removes the final `ORDER BY`, flips each sort key, drops each `ROUND`, and applies each edit listed for that task (a filter, a boundary, a tie-break, the choice of `RANK` or `DENSE_RANK`, what the query groups by). Then it fails unless some test returns a wrong result. Right now that's 182 requirements across 29 tasks, all covered.
+**Every requirement in every prompt has a test behind it, and that's checked automatically.** `checks/mutate.js` breaks each reference solution one requirement at a time: it removes the final `ORDER BY`, flips each sort key, drops each `ROUND`, and applies each edit listed for that task (a filter, a boundary, a tie-break, the choice of `RANK` or `DENSE_RANK`, what the query groups by). Then it fails unless some test returns a wrong result. Right now that's 255 requirements across 37 tasks, all covered.
 
 **No answer depends on luck.** With hundreds of rows, ties a prompt doesn't settle become likely. `checks/harness.js` rebuilds every table with its rows stored in reverse order and fails if any reference solution's answer changes.
 
@@ -108,7 +109,7 @@ GitHub Actions runs all four on every push and pull request. The Pages workflow 
 ## How it works
 
 - **SQLite in the browser** through [sql.js](https://github.com/sql-js/sql.js) (WebAssembly), loaded from jsDelivr. Nothing is sent anywhere; progress is saved in the browser's local storage.
-- **MySQL syntax**, as on LeetCode. `YEAR`, `MONTH`, `QUARTER`, `HOUR`, `DATEDIFF`, `DATE_ADD(d, INTERVAL n DAY)`, `DATE_SUB`, `IF`, `LEFT`, `RIGHT`, `GREATEST` and `LEAST` are rewritten into native SQLite expressions before a query runs; `DATE_FORMAT`, `DAYNAME` and `MONTHNAME` are JavaScript functions. (The rewrite exists because sql.js returns every number from a JavaScript function as a float, so `CONCAT('Q', QUARTER(d))` would give `'Q2.0'`.)
+- **MySQL syntax**, as on LeetCode. `YEAR`, `MONTH`, `QUARTER`, `HOUR`, `DATEDIFF`, `TIMESTAMPDIFF`, `DATE_ADD(d, INTERVAL n DAY)`, `DATE_SUB`, `IF`, `LEFT`, `RIGHT`, `CONCAT` (NULL if any argument is NULL, as in MySQL), `FIELD`, `ISNULL`, `GREATEST` and `LEAST` are rewritten into native SQLite expressions before a query runs, as is the NULL-safe `a <=> b` (to `a IS b`); `DATE_FORMAT`, `DAYNAME` and `MONTHNAME` are JavaScript functions. (The rewrite exists because sql.js returns every number from a JavaScript function as a float, so `CONCAT('Q', QUARTER(d))` would give `'Q2.0'`.)
 - **Two differences from MySQL:** integer ÷ integer is an integer (`1/3 = 0`), so write `1.0 * a / b`; and `d + INTERVAL 1 DAY` isn't supported, so use `DATE_ADD`.
 - **Expected output is never typed by hand.** Each task has a reference solution, and every test only adds or removes rows. The expected result for any data, including your custom rows, comes from running the reference solution on it.
 - **Plain HTML, CSS and JavaScript**, with no framework and no build step.
