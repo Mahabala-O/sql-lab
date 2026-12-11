@@ -8,7 +8,7 @@ web
 
 ## Users
 
-**Primary: recruiters, hiring managers and portfolio visitors** who reach SQL Lab from Mikhail Orlov's portfolio (portfolio-mo.vercel.app) and judge his work by it. They are evaluating a business-analyst candidate: they skim, click into a page or two, and decide whether the tool, and the person who built it, is careful and credible. Many will not write a query.
+**Primary: recruiters, hiring managers and portfolio visitors** who reach HAVING fun from Mikhail Orlov's portfolio (portfolio-mo.vercel.app) and judge his work by it. They are evaluating a business-analyst candidate: they skim, click into a page or two, and decide whether the tool, and the person who built it, is careful and credible. Many will not write a query.
 
 **Also served, and the product's real working users:**
 - Mikhail himself, practicing for SQL interviews in long, focused sessions (the diagnostic, then topic practice, then free querying).
@@ -39,7 +39,7 @@ Answers are graded the way an interviewer would grade them (column names, a requ
 
 ## Brand Commitments
 
-- Name: **SQL Lab**. Its own identity, distinct from the portfolio site's look; it may link back to the portfolio.
+- Name: **HAVING fun** (formerly SQL Lab). Written with the SQL keyword in capitals: "HAVING fun". Its own identity, distinct from the portfolio site's look; it may link back to the portfolio.
 - Personality comes from Mikhail's background: **analyst work** (operations reporting, dashboards and KPI reviews in healthcare operations and e-commerce) and **human-computer interaction** training (care for who reads a screen and why).
 - Voice: plain, precise, American English.
 
