@@ -1,4 +1,4 @@
-# SQL Lab
+# HAVING fun
 
 A SQL diagnostic and practice set that runs entirely in the browser. Take the diagnostic to find where your SQL breaks down, then practice those gaps with problems that go from easy to hard and are checked the way LeetCode and interviewers check.
 
