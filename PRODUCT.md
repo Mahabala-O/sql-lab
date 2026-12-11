@@ -20,13 +20,13 @@ A SQL diagnostic and practice set that runs entirely in the browser. The diagnos
 
 ## Positioning
 
-Answers are graded the way an interviewer would grade them (column names, a required ORDER BY, rounding), against hidden tests that target one mistake each and a generated dataset of hundreds to thousands of rows. An automated check proves every requirement in every prompt has a test behind it (255 across 37 problems) and that no answer depends on row order. It is a personal, open-source build by a business analyst, not a commercial course platform.
+Answers are graded the way an interviewer would grade them (column names, a required ORDER BY, rounding), against hidden tests that target one mistake each and a generated dataset of hundreds to thousands of rows. An automated check proves every requirement in every prompt has a test behind it (342 across 45 problems) and that no answer depends on row order. It is a personal, open-source build by a business analyst, not a commercial course platform.
 
 ## Operating Context
 
 - Three working pages plus a landing page: diagnostic (`sql-lab.html`), practice (`sql-practice.html`), playground (`sql-playground.html`), landing (`index.html`). Hosted on the portfolio at /sql-lab, /sql-practice, /sql-playground, and on GitHub Pages.
 - The task workspace: prompt, test tabs (sample data, failed hidden tests, custom data), tables with first rows and row counts, a SQL editor, Run/Submit/Hint/Show solution, a CTE step menu, and side-by-side "Your output" and "Expected" grids with differing rows highlighted.
-- Practice topics have a lesson with a live worked example, quick checks, and problems tagged with a type and a fictional-company scenario (ClinicFlow, Brightcart, TaskPilot, Wardwise).
+- Practice topics have a lesson with a live worked example, quick checks, and problems tagged with a type and a fictional-company scenario (ClinicFlow, Brightcart, TaskPilot, Wardwise, CareScript, Meridian Health Plan).
 - Used on desktop for real practice; visitors also open it on phones from a portfolio link.
 
 ## Capabilities and Constraints
@@ -45,7 +45,7 @@ Answers are graded the way an interviewer would grade them (column names, a requ
 
 ## Evidence on Hand
 
-- Real numbers that may be stated: 14 diagnostic tasks, 11 concept checks, 3 practice topics with 23 problems, 255 requirements covered across 37 problems, about 150,000 generated test rows, a 74-film Hollywood dataset in the playground.
+- Real numbers that may be stated: 14 diagnostic tasks, 11 concept checks, 4 practice topics with 31 problems, 342 requirements covered across 45 problems, about 240,000 generated test rows, a 74-film Hollywood dataset in the playground.
 - Screenshots in `docs/images/`.
 - No testimonials, user counts, endorsements or company logos exist; do not invent any.
 
