@@ -123,7 +123,8 @@ require('./load.js')().then(({ core }) => {
 
   // Syntax highlighting: every query on the site reads back exactly as written, and tokens get the right class.
   const unhl = h => h.replace(/<[^>]+>/g, '').replace(/&(amp|lt|gt|quot|#39);/g, (m, k) => ({ amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'" }[k]));
-  const prac = require('../public/sql/practice-bank.js'), lab = require('../public/sql/lab-bank.js');
+  const bank = f => require(require('path').join(require('./load.js').root, 'public', 'sql', f));
+  const prac = bank('practice-bank.js'), lab = bank('lab-bank.js');
   const texts = [];
   for (const t of [...prac.TOPICS.flatMap(tp => tp.problems), ...lab.TASKS]) {
     texts.push(t.ref, t.setup || '', t.starter || '');
